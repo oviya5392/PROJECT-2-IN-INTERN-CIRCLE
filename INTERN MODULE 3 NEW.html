@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Forma — Plans built for momentum</title>
+<style>
+:root{--bg:#090d18;--ink:#f5f7ff;--muted:#9aa5ba;--line:rgba(255,255,255,.12);--violet:#9c8cff;--lime:#d7fb75;--panel:#111827;--panel2:#171f31}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#3c326f 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#172c3d 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 20px 42px;overflow-x:hidden}
+button{font:inherit}.shell{max-width:1120px;margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:74px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--lime);color:#121827;display:grid;place-items:center;font-size:20px;font-weight:950;box-shadow:0 7px 24px #d7fb7530}.nav-note{font-size:12px;color:#b3bdd0;border:1px solid var(--line);padding:9px 13px;border-radius:999px;background:#ffffff06}
+.hero{text-align:center;max-width:720px;margin:0 auto 42px}.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #9c8cff55;background:#9c8cff12;color:#c9c0ff;padding:8px 13px;border-radius:999px;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:800}.kicker i{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime)}h1{font-size:clamp(38px,6vw,66px);letter-spacing:-3px;line-height:1.02;margin:22px 0 15px;font-weight:800}.gradient{background:linear-gradient(100deg,#c9c0ff 5%,#9c8cff 48%,#d7fb75 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:15px;color:var(--muted);line-height:1.7;margin:0 auto;max-width:540px}
+.billing{display:flex;align-items:center;justify-content:center;gap:13px;margin:28px 0 16px;color:#aab4c8;font-size:12px}.billing .active-label{color:#fff;font-weight:750}.switch{width:52px;height:29px;padding:4px;border:1px solid #9c8cff77;border-radius:99px;background:#9c8cff30;cursor:pointer;display:flex;align-items:center;transition:.25s}.switch span{height:19px;width:19px;background:var(--lime);border-radius:50%;transition:.25s;box-shadow:0 2px 8px #0005}.switch[aria-checked="true"] span{transform:translateX(22px)}.save{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.3px}
+.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.plan{position:relative;border:1px solid var(--line);border-radius:23px;padding:25px 23px 22px;background:linear-gradient(155deg,rgba(25,34,53,.96),rgba(14,21,35,.97));box-shadow:0 22px 60px #0003;transition:transform .28s,border-color .28s,box-shadow .28s;overflow:hidden;display:flex;flex-direction:column;min-height:480px}.plan:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,#9c8cff13,transparent 40%);pointer-events:none}.plan:hover{transform:translateY(-8px);border-color:#a89aff88;box-shadow:0 28px 70px #0006,0 0 35px #9c8cff12}.plan.featured{border-color:#9c8cffaa;background:linear-gradient(155deg,#252443,#151b30 75%);transform:translateY(-10px);box-shadow:0 26px 70px #0006,0 0 0 1px #9c8cff20}.plan.featured:hover{transform:translateY(-17px)}.plan.featured:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#9c8cff12;filter:blur(35px);top:-100px;right:-80px;pointer-events:none}.ribbon{position:absolute;top:17px;right:17px;background:var(--lime);color:#151b27;border-radius:999px;padding:6px 9px;font-size:9px;letter-spacing:.8px;font-weight:900}.plan-top{position:relative;z-index:1}.plan-icon{width:39px;height:39px;border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;font-size:18px;margin-bottom:20px;background:#ffffff08}.plan h2{font-size:17px;margin:0 0 7px}.plan-desc{font-size:11px;line-height:1.6;color:var(--muted);min-height:35px}.price{display:flex;align-items:flex-end;gap:4px;margin:23px 0 4px}.currency{font-size:17px;color:#c8d0e0;margin:0 0 8px}.amount{font-size:49px;line-height:1;letter-spacing:-2.5px;font-weight:800}.period{font-size:11px;color:var(--muted);margin:0 0 7px}.annual-note{height:18px;color:var(--lime);font-size:10px;font-weight:700}.divider{height:1px;background:var(--line);margin:18px 0}.feature-label{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#8d9ab1;font-weight:800;margin-bottom:14px}.features{list-style:none;padding:0;margin:0 0 23px;display:grid;gap:12px}.features li{display:flex;gap:9px;align-items:flex-start;color:#d5dbea;font-size:11px;line-height:1.45}.tick{color:var(--lime);font-size:13px;font-weight:900;line-height:1}.muted-feature{color:#718098!important}.muted-feature .tick{color:#65728a}.cta{position:relative;z-index:1;width:100%;margin-top:auto;border:1px solid #ffffff24;background:#ffffff08;color:#f3f5ff;border-radius:12px;padding:13px 14px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}.cta:hover{background:#ffffff15;border-color:#a99aff88}.featured .cta{background:var(--lime);color:#141b27;border-color:var(--lime)}.featured .cta:hover{filter:brightness(1.07);box-shadow:0 8px 24px #d7fb7530}
+.trust{display:flex;justify-content:center;align-items:center;gap:23px;flex-wrap:wrap;margin:32px 0 0;color:#8e9ab0;font-size:10px}.trust span{display:flex;align-items:center;gap:7px}.trust b{color:var(--lime);font-size:13px}.bottom{margin:62px auto 0;text-align:center;max-width:650px}.bottom h3{font-size:20px;letter-spacing:-.5px;margin:0 0 9px}.bottom p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#68758d;font-size:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b40;border:1px solid #ffffff25;color:#f5f7ff;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:0 15px 40px #0008;transition:.25s;z-index:5;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.pricing{grid-template-columns:1fr;max-width:490px;margin:auto;gap:14px}.plan,.plan.featured{min-height:0;transform:none}.plan.featured:hover,.plan:hover{transform:translateY(-4px)}.plan-desc{min-height:0}.features{gap:10px}.nav{margin-bottom:55px}.hero{margin-bottom:30px}}
+@media(max-width:480px){body{padding:20px 13px 30px}.nav{margin-bottom:45px}.nav-note{font-size:10px}.hero p{font-size:13px}h1{letter-spacing:-2px}.plan{padding:22px 19px}.amount{font-size:45px}.trust{gap:13px}.footer{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <div class="brand"><div class="brand-mark">f.</div><span>forma<span style="color:var(--lime)">/</span></span></div>
+    <div class="nav-note">Simple plans. Serious momentum.</div>
+  </nav>
+  <header class="hero">
+    <div class="kicker"><i></i> Pricing that grows with you</div>
+    <h1>Make room for<br><span class="gradient">what's next.</span></h1>
+    <p>Everything you need to move from idea to impact. Choose a plan that fits your pace — and change it whenever you need.</p>
+    <div class="billing">
+      <span id="monthlyLabel" class="active-label">Monthly</span>
+      <button class="switch" id="billingSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle yearly billing"><span></span></button>
+      <span id="yearlyLabel">Yearly</span><span class="save">SAVE 20%</span>
+    </div>
+  </header>
+  <main class="pricing" aria-label="Pricing plans">
+    <article class="plan">
+      <div class="plan-top">
+        <div class="plan-icon">✳</div><h2>Starter</h2>
+        <div class="plan-desc">For curious minds taking the first step.</div>
+        <div class="price"><span class="currency">₹</span><span class="amount" data-month="0" data-year="0">0</span><span class="period">/ month</span></div>
+        <div class="annual-note">Free forever</div>
+        <div class="divider"></div><div class="feature-label">The essentials</div>
+        <ul class="features">
+          <li><span class="tick">✓</span> Up to 3 active projects</li>
+          <li><span class="tick">✓</span> Core workspace tools</li>
+          <li><span class="tick">✓</span> Basic progress insights</li>
+          <li><span class="tick">✓</span> Community support</li>
+          <li class="muted-feature"><span class="tick">–</span> Team collaboration</li>
+        </ul>
+      </div>
+      <button class="cta" data-plan="Starter" type="button">Get started free <span aria-hidden="true">↗</span></button>
+    </article>
+    <article class="plan featured">
+      <div class="ribbon">MOST POPULAR</div>
+      <div class="plan-top">
+        <div class="plan-icon">✦</div><h2>Professional</h2>
+        <div class="plan-desc">For ambitious builders ready to do their best work.</div>
+        <div class="price"><span class="currency">₹</span><span class="amount" data-month="799" data-year="639">799</span><span class="period">/ month</span></div>
+        <div class="annual-note" id="proNote">Billed monthly</div>
+        <div class="divider"></div><div class="feature-label">Everything in Starter, plus</div>
+        <ul class="features">
+          <li><span class="tick">✓</span> Unlimited personal projects</li>
+          <li><span class="tick">✓</span> Advanced analytics & reports</li>
+          <li><span class="tick">✓</span> Smart workflow automation</li>
+          <li><span class="tick">✓</span> Priority email support</li>
+          <li><span class="tick">✓</span> Custom themes & integrations</li>
+        </ul>
+      </div>
+      <button class="cta" data-plan="Professional" type="button">Choose Professional <span aria-hidden="true">↗</span></button>
+    </article>
+    <article class="plan">
+      <div class="plan-top">
+        <div class="plan-icon">⬡</div><h2>Team</h2>
+        <div class="plan-desc">For teams turning shared ambition into outcomes.</div>
+        <div class="price"><span class="currency">₹</span><span class="amount" data-month="1499" data-year="1199">1,499</span><span class="period">/ month</span></div>
+        <div class="annual-note" id="teamNote">Per member · billed monthly</div>
+        <div class="divider"></div><div class="feature-label">Everything in Professional, plus</div>
+        <ul class="features">
+          <li><span class="tick">✓</span> Shared team workspace</li>
+          <li><span class="tick">✓</span> Roles & permissions</li>
+          <li><span class="tick">✓</span> Collaborative dashboards</li>
+          <li><span class="tick">✓</span> Dedicated team support</li>
+          <li><span class="tick">✓</span> Centralized team billing</li>
+        </ul>
+      </div>
+      <button class="cta" data-plan="Team" type="button">Build your team <span aria-hidden="true">↗</span></button>
+    </article>
+  </main>
+  <div class="trust"><span><b>✓</b> No hidden fees</span><span><b>✓</b> Upgrade or downgrade anytime</span><span><b>✓</b> Cancel whenever you want</span></div>
+  <section class="bottom"><h3>Not sure where to begin?</h3><p>Start free, find your rhythm, and unlock more when you're ready. Your next chapter doesn't need a complicated plan.</p></section>
+  <footer class="footer"><span>© 2025 FORMA STUDIO. CONCEPT PRICING PAGE.</span><span>Designed with clarity · Built for momentum</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const toggle = document.getElementById("billingSwitch");
+  const amounts = document.querySelectorAll(".amount");
+  const periods = document.querySelectorAll(".period");
+  const monthly = document.getElementById("monthlyLabel");
+  const yearly = document.getElementById("yearlyLabel");
+  const toast = document.getElementById("toast");
+  let annual = false, toastTimer;
+  const format = n => Number(n).toLocaleString("en-IN");
+  function setBilling(value) {
+    annual = value;
+    toggle.setAttribute("aria-checked", String(annual));
+    monthly.classList.toggle("active-label", !annual);
+    yearly.classList.toggle("active-label", annual);
+    amounts.forEach(el => { el.textContent = format(el.dataset[annual ? "year" : "month"]); });
+    periods.forEach((el,i) => { el.textContent = i === 2 ? (annual ? "/ month" : "/ month") : "/ month"; });
+    document.getElementById("proNote").textContent = annual ? "₹7,668 billed yearly · save 20%" : "Billed monthly";
+    document.getElementById("teamNote").textContent = annual ? "Per member · ₹14,388 billed yearly" : "Per member · billed monthly";
+  }
+  toggle.addEventListener("click", () => setBilling(!annual));
+  document.querySelectorAll(".cta").forEach(button => button.addEventListener("click", () => {
+    const plan = button.dataset.plan;
+    toast.textContent = plan === "Starter" ? "You're ready to start with Forma Starter." : `${plan} selected · ${annual ? "Yearly" : "Monthly"} billing.`;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }));
+  setBilling(false);
+})();
+</script>
+</body>
+</html>
